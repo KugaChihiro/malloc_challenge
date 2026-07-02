@@ -79,10 +79,29 @@ void *my_malloc(size_t size) {
   my_metadata_t *prev = NULL;
   // First-fit: Find the first free slot the object fits.
   // TODO: Update this logic to Best-fit!
-  while (metadata && metadata->size < size) {
+  // while (metadata && metadata->size < size) {
+  //   prev = metadata;
+  //   metadata = metadata->next;
+  // }
+
+  my_metadata_t  *best_block = NULL;
+  my_metadata_t  *best_block_prev = NULL;
+  int min_diff = 214783647;
+  while (metadata) {
+    if (metadata->size >= size){
+      int diff = metadata->size - size;
+      if (min_diff > diff){
+        min_diff = diff;
+        best_block_prev = prev;
+        best_block = metadata;
+      }
+    }
     prev = metadata;
-    metadata = metadata->next;
+    metadata = metadata -> next;
   }
+  metadata = best_block;
+  prev = best_block_prev;
+
   // now, metadata points to the first free slot
   // and prev is the previous entry.
 
